@@ -20,44 +20,37 @@ const perguntas = [
     pergunta: "Em qual área você gostaria de aprender?",
     subtitulo: "Escolha a área que mais desperta seu interesse. Vamos encontrar cursos gratuitos que combinem com você!",
     opcoes: [
-      { titulo: "Tecnologia", descricao: "Programação, informática e inovação.", valor: "tecnologia" },
-      { titulo: "Design e Criatividade", descricao: "Design gráfico, edição de vídeo e interfaces.", valor: "design" },
-      { titulo: "Administração e Negócios", descricao: "Gestão, empreendedorismo e finanças.", valor: "gestao" },
-      { titulo: "Marketing Digital e Comunicação", descricao: "Redes Sociais, vendas e produção de conteúdos", valor: "marketing" }
-    ]
-  },
-  {
-    tipo: "multipla",
-    pergunta: "Quais áreas da tecnologia despertam seu interesse?",
-    subtitulo: "Você pode selecionar uma ou mais alternativas abaixo para combinarmos com o seu perfil.",
-    opcoes: [
-      { titulo: "Programação e desenvolvimento", descricao: "Sites, aplicativos, sistemas e lógica de código", valor: "programacao" },
-      { titulo: "UX/UI Design", descricao: "Interfaces digitais, protótipos e experiência", valor: "design" },
-      { titulo: "Dados e Inteligência Artificial", descricao: "Análise de dados, automação e IA", valor: "dados" },
-      { titulo: "Redes e infraestrutura", descricao: "Servidores, nuvem e conectividade", valor: "redes" },
-      { titulo: "Segurança da informação", descricao: "Proteção de dados e cibersegurança", valor: "seguranca" },
-      { titulo: "Suporte técnico", descricao: "Atendimento, manutenção e resolução técnica", valor: "suporte" },
-      { titulo: "Ainda não sei qual área escolher", descricao: "Quero explorar opções para descobrir o que combina comigo", valor: "explorar", full: true }
+      { titulo: "Programação e Desenvolvimento", descricao: "Criação de sites, aplicativos e sistemas.", valor: "programacao" },
+      { titulo: "Dados e Inteligência Artificial", descricao: "Análise de dados, automação e IA.", valor: "dados_ia" },
+      { titulo: "Design e Experiência do Usuário", descricao: "Criação de interfaces, protótipos e experiências digitais.", valor: "ux_ui" },
+      { titulo: "Redes, Segurança e Proteção", descricao: "Infraestrutura e segurança digital.", valor: "redes_seguranca" }
     ]
   },
   {
     tipo: "unica",
-    pergunta: "O que você procura atualmente na área de tecnologia?",
-    subtitulo: "Selecione a opção que melhor representa o seu objetivo principal neste momento.",
+    pergunta: "Quanto tempo você gostaria de dedicar ao curso?",
+    subtitulo: "Escolha a duração que mais combina com sua disponibilidade e seus objetivos.",
     opcoes: [
-      { titulo: "Cursos gratuitos para começar.", descricao: "Aprender os primeiros conceitos sem custo", valor: "iniciante" },
-      { titulo: "Formação profissional na área de tecnologia.", descricao: "Trilhas completas para atuar no mercado", valor: "formacao" },
-      { titulo: "Projetos e programas de capacitação.", descricao: "Vivência prática em iniciativas e bootcamps", valor: "capacitacao" },
-      { titulo: "Estágio na área de tecnologia.", descricao: "Aprender na prática enquanto estudo", valor: "estagio" },
-      { titulo: "Meu primeiro emprego na área de tecnologia.", descricao: "Vaga inicial ou trainee para começar", valor: "emprego" },
-      { titulo: "Ainda estou explorando possibilidades.", descricao: "Conhecer caminhos antes de escolher", valor: "explorar" }
+      { titulo: "Cursos Rápidos", descricao: "Poucos dias ou semanas", valor: "rapidos" },
+      { titulo: "Cursos mais longos", descricao: "4 meses ou mais", valor: "longos" },
+      { titulo: "Cursos de média duração", descricao: "1 a 3 meses", valor: "medios" },
+      { titulo: "Não tenho preferência", descricao: "Sem preferência de duração.", valor: "sem_preferencia" }
+    ]
+  },
+  {
+    tipo: "unica",
+    pergunta: "Você precisa de materiais de estudo para acompanhar o curso?",
+    subtitulo: "Queremos encontrar cursos que ofereçam recursos para facilitar seu aprendizado.",
+    opcoes: [
+      { titulo: "Sim, preciso de materiais.", descricao: "Gostaria que o curso disponibilizasse materiais de estudo gratuitos.", valor: "sim" },
+      { titulo: "Não preciso de materiais extras.", descricao: "Consigo acompanhar o curso sem materiais adicionais.", valor: "nao" }
     ]
   }
 ];
 
 // pergunta e respostas salvas
 let indiceAtual = 0;
-let respostasUsuario = [null, null, null, [], null];
+let respostasUsuario = [null, null, null, null, null];
 
 // elementos da tela
 const telaIntro = document.getElementById("tela-intro-quiz");
@@ -113,7 +106,7 @@ function mostrarPergunta() {
       respostasUsuario[indiceAtual] = e.target.value;
     });
   } else {
-// botões das opções
+    // botões das opções
     const grid = document.createElement("div");
     grid.className = "opcoes-grid";
 
@@ -161,6 +154,7 @@ function mostrarPergunta() {
 
   btnProxima.textContent = indiceAtual === total - 1 ? "Ver resultado →" : "Continuar →";
 }
+
 // botão voltar
 btnAnterior.addEventListener("click", () => {
   if (indiceAtual > 0) {
@@ -174,9 +168,10 @@ btnAnterior.addEventListener("click", () => {
 
 btnReiniciar.addEventListener("click", () => {
   indiceAtual = 0;
-  respostasUsuario = [null, null, null, [], null];
+  respostasUsuario = [null, null, null, null, null];
   mostrarPergunta();
 });
+
 // continuar e salvar respostas
 btnProxima.addEventListener("click", () => {
   const atual = perguntas[indiceAtual];

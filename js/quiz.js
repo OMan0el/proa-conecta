@@ -16,9 +16,9 @@ const perguntas = [
     ]
   },
   {
-    tipo: "unica",
+    tipo: "multipla",
     pergunta: "Em qual área você gostaria de aprender?",
-    subtitulo: "Escolha a área que mais desperta seu interesse. Vamos encontrar cursos gratuitos que combinem com você!",
+    subtitulo: "Selecione uma ou mais áreas de tecnologia que despertam seu interesse. Vamos encontrar cursos gratuitos que combinem com você!",
     opcoes: [
       { titulo: "Programação e Desenvolvimento", descricao: "Criação de sites, aplicativos e sistemas", valor: "programacao" },
       { titulo: "Dados e Inteligência Artificial", descricao: "Análise de dados, automação e IA", valor: "dados" },
@@ -51,7 +51,7 @@ const perguntas = [
 
 // pergunta e respostas salvas
 let indiceAtual = 0;
-let respostasUsuario = [null, null, null, null, null];
+let respostasUsuario = [null, null, [], null, null];
 
 // elementos da tela
 const telaIntro = document.getElementById("tela-intro-quiz");
@@ -131,19 +131,29 @@ function mostrarPergunta() {
       botao.className = "opcao-card";
       if (opcao.full) botao.classList.add("full");
 
-      const selecionada = respostasUsuario[indiceAtual] === opcao.valor;
+      const selecionada = atual.tipo === "multipla"
+        ? respostasUsuario[indiceAtual].includes(opcao.valor)
+        : respostasUsuario[indiceAtual] === opcao.valor;
       if (selecionada) botao.classList.add("selecionada");
+      if (atual.tipo === "multipla") botao.setAttribute("aria-pressed", String(selecionada));
 
       botao.innerHTML = `
         <div>
           <strong>${opcao.titulo}</strong>
           <span>${opcao.descricao}</span>
         </div>
-        <div class="check-bolinha">${selecionada ? "✓" : ""}</div>
+        <div class="check-bolinha${atual.tipo === "multipla" ? " quadrado" : ""}">${selecionada ? "✓" : ""}</div>
       `;
 
       botao.addEventListener("click", () => {
-        respostasUsuario[indiceAtual] = opcao.valor;
+        if (atual.tipo === "multipla") {
+          const selecionadas = respostasUsuario[indiceAtual];
+          respostasUsuario[indiceAtual] = selecionadas.includes(opcao.valor)
+            ? selecionadas.filter((valor) => valor !== opcao.valor)
+            : [...selecionadas, opcao.valor];
+        } else {
+          respostasUsuario[indiceAtual] = opcao.valor;
+        }
         mostrarPergunta();
       });
 
@@ -170,7 +180,7 @@ btnAnterior.addEventListener("click", () => {
 if (btnReiniciar) {
   btnReiniciar.addEventListener("click", () => {
     indiceAtual = 0;
-    respostasUsuario = [null, null, null, null, null];
+    respostasUsuario = [null, null, [], null, null];
     mostrarPergunta();
   });
 }
@@ -195,6 +205,11 @@ btnProxima.addEventListener("click", () => {
 
   if (atual.tipo === "unica" && !resp) {
     alert("Por favor, selecione uma opção antes de continuar.");
+    return;
+  }
+
+  if (atual.tipo === "multipla" && (!Array.isArray(resp) || resp.length === 0)) {
+    alert("Selecione pelo menos uma área antes de continuar.");
     return;
   }
 
